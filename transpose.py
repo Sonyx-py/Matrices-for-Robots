@@ -1,19 +1,11 @@
 import numpy as np
 
-
-# def transpose(A:np.array)->np.array:
-#     new_matrix = np.array([[]])
-#     for column in range(A.shape[0]-1):
-#         new_row = [[]]
-#         for row in range(A.shape[1]-1):
-#             new_row[0].append(A[column][row])
-#         np.append(new_matrix, new_row, axis=0)
-#     return new_matrix
-
 def transpose(A:np.array)->np.array:
     '''
         My implementation of transposing a matrix
     '''
+    # Relevance: For a two-dimension matrix, considering a 2D view of a Robotic Arm, the transpose of a matrix is equivalent to rotating
+    # the arm over one of the two axes in consideration
     new_matrix = []
     n_rows, n_cols = A.shape
     for column in range(n_cols):
@@ -28,5 +20,3 @@ A = np.array([
     [3,4,5],
     [4,5,0],
 ])
-
-print(transpose(A))

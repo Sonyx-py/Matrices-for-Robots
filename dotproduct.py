@@ -5,15 +5,17 @@ def dot_product(A:np.array, B:np.array)-> Optional[float]:
     '''
         My implementation of a dot product using the conventional numpy for representation
     '''
+    # What this operation does is to check how aligned two matrices are with each other.
     # Ensuring that they are of thesame shape
     if not A.shape==B.shape:
         return None
 
     total = 0
-    for column in range(A.shape[0]-1):
-        for row in range(A.shape[1]-1):
+    nrows, ncols = A.shape
+    for column in range(ncols):
+        for row in range(nrows):
             # representation of summation
-            total += A[column][row]*B[row][column]
+            total += A[row, column]*B[row, column]
     return total
 
 
