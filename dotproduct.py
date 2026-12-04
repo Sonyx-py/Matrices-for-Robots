@@ -8,7 +8,7 @@ def dot_product(A:np.ndarray, B:np.ndarray)-> Optional[float]:
     # What this operation does is to check how aligned two matrices are with each other.
     # Ensuring that they are of thesame shape
     if not A.shape==B.shape:
-        return None
+        raise ValueError("Incompatible shape")
 
     total = 0
     nrows, ncols = A.shape
