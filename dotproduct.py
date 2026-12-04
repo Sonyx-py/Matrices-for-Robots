@@ -1,7 +1,7 @@
 import numpy as np
 from typing import Optional
 
-def dot_product(A:np.array, B:np.array)-> Optional[float]:
+def dot_product(A:np.ndarray, B:np.ndarray)-> Optional[float]:
     '''
         My implementation of a dot product using the conventional numpy for representation
     '''
@@ -18,14 +18,14 @@ def dot_product(A:np.array, B:np.array)-> Optional[float]:
             total += A[row, column]*B[row, column]
     return total
 
+if __name__ == "__main__":
+    A = np.array([
+        [3,4,5],
+        [4,5,0],
+    ])
+    B = np.array([
+        [4,3,22],
+        [55, 3, 0]
+    ])
 
-A = np.array([
-    [3,4,5],
-    [4,5,0],
-])
-B = np.array([
-    [4,3,22],
-    [55, 3, 0]
-])
-
-print(dot_product(A,B))
+    print(dot_product(A,B))
