@@ -24,7 +24,7 @@ def rotate(angle: float, points: np.ndarray) -> np.ndarray:
     # This is the implementation of a rotation matrix for a 2D matrix
     if points.shape[0]!=2:
         raise ValueError(f"Input points must be a 2D matrix with shape (2, n), but got shape {points.shape}")
-    
+    angle = np.radians(angle)
     cos_angle = np.cos(angle)
     sin_angle = np.sin(angle)
     rotation_matrix = np.array([[cos_angle, -sin_angle], [sin_angle, cos_angle]]) # must it always be 2x2? yes. If its 2D, then 3d its a th
@@ -32,8 +32,10 @@ def rotate(angle: float, points: np.ndarray) -> np.ndarray:
 
 def rot(angle:float)->np.ndarray:
     """
-        This is meant to return a matrix for the rotation of another matrix 
+        This is meant to return a matrix for the rotation of another matrix\n
+        You can pass in the regular degrees and we'd convert it to radians
     """
+    angle = np.radians(angle)
     cos_angle = np.cos(angle)
     sin_angle = np.sin(angle)
     return np.array([
@@ -70,9 +72,33 @@ B = np.array([
 
 
 if __name__ == "__main__":
+    # Assuming we know the pose of a 2 link robot with 2 joints. Using the DH convention
+    # and we want to know the position and orientation of the end effector
+    # Te = Rot(theta1).Trans(L1)Rot(theta2).Trans(L2)
+    # Where:
+    # theta1 = 0
+    # L1 = 130
+    # theta2 = 90
+    # L2 = 100
+    theta1 = 0
+    joint1 = rot(theta1)
+    print("joint1:", joint1)
+    T1 = joint1
+    L1 = trans(130, 0)
+    L2 = trans(100,0)
+    theta2 = 90
+    # proof of concept
+    TE = 130*np.cos(np.radians(0)) + 100*np.cos(np.radians(0) + np.radians(theta2))
+    print(TE)
+    
+    joint2 = rot(theta2)
+    # Using the DH convention
+    T2 = mat_mul(L1, joint2) # How they are multiplied is important
+    TE = mat_mul(mat_mul(T1,T2),L2)
+    print(TE)
 
-    result = mat_mul(trans(10, -2), np.array([[3], [4], [1]]))
-    print(result)
+
+    # T_End_Effector = 
     # print(rotate(np.radians(40), A))
     # print()
     # print(mat_mul(A, transpose(A)))
